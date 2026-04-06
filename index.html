@@ -1,0 +1,460 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.phone-wrap{display:flex;justify-content:center;padding:1.5rem 0 2rem}
+.phone{width:375px;background:#f7f8fa;border-radius:40px;border:2px solid #ddd;overflow:hidden;min-height:780px}
+.status-bar{background:#003087;padding:12px 20px 8px;display:flex;justify-content:space-between;align-items:center}
+.status-time{color:#fff;font-size:13px;font-weight:500}
+.status-icons{display:flex;gap:6px;align-items:center}
+.status-icons span{color:#fff;font-size:11px}
+.top-nav{background:#003087;padding:10px 16px 16px;display:flex;align-items:center;gap:10px}
+.back-btn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none}
+.back-icon{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-title{color:#fff;font-size:16px;font-weight:500;flex:1}
+.nav-sub{color:rgba(255,255,255,0.7);font-size:12px}
+.flight-hero{background:#003087;padding:0 16px 20px}
+.flight-strip{background:rgba(255,255,255,0.12);border-radius:14px;padding:14px 16px}
+.route-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.city-block{flex:1}
+.city-code{color:#fff;font-size:24px;font-weight:500;line-height:1}
+.city-name{color:rgba(255,255,255,0.65);font-size:11px;margin-top:2px}
+.flight-path{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.path-line{display:flex;align-items:center;gap:4px;width:100%}
+.line-seg{flex:1;height:1px;background:rgba(255,255,255,0.35)}
+.plane-icon{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.5}
+.dur-text{color:rgba(255,255,255,0.6);font-size:10px}
+.right-align{text-align:right}
+.flight-meta{display:flex;justify-content:space-between;align-items:center}
+.flight-tag{background:rgba(255,255,255,0.18);border-radius:6px;padding:3px 8px;color:#fff;font-size:11px;font-weight:500}
+.status-pill{border-radius:20px;padding:4px 10px;font-size:11px;font-weight:500}
+.pill-green{background:#1D9E75;color:#fff}
+.pill-amber{background:#EF9F27;color:#412402}
+.pill-red{background:#E24B4A;color:#fff}
+.pill-blue{background:#378ADD;color:#fff}
+.screen-body{background:#f2f3f6;flex:1}
+.alert-banner{margin:14px 14px 0;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.alert-warn{background:#FAEEDA;border:0.5px solid #EF9F27}
+.alert-danger{background:#FCEBEB;border:0.5px solid #E24B4A}
+.alert-info{background:#E6F1FB;border:0.5px solid #378ADD}
+.alert-icon{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.alert-text{flex:1}
+.alert-title{font-size:13px;font-weight:500;margin-bottom:2px}
+.alert-title-warn{color:#633806}
+.alert-title-danger{color:#791F1F}
+.alert-title-info{color:#0C447C}
+.alert-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+.section-head{padding:16px 14px 8px;font-size:12px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:0.05em;text-transform:uppercase}
+.timeline-wrap{padding:0 14px 14px}
+.t-item{display:flex;gap:12px;margin-bottom:2px}
+.t-left{display:flex;flex-direction:column;align-items:center;width:32px;flex-shrink:0}
+.t-dot-outer{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dot-done{background:#1D9E75}
+.dot-active{background:#003087;animation:pulse-ring 1.8s ease-out infinite}
+.dot-warn{background:#EF9F27}
+.dot-pending{background:#E8E9EC}
+.dot-icon{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dot-icon-done{stroke:#fff}
+.dot-icon-pending{stroke:#aaa}
+.t-line{flex:1;width:2px;background:#E8E9EC;min-height:12px;margin-top:2px}
+.t-line-done{background:#1D9E75}
+.t-line-active{background:linear-gradient(to bottom,#003087,#E8E9EC)}
+.t-content{flex:1;padding-bottom:16px}
+.t-card{background:#fff;border-radius:12px;border:0.5px solid var(--color-border-tertiary);padding:12px 14px}
+.t-card-active{border-color:#003087;border-width:1.5px}
+.t-card-warn{border-color:#EF9F27;border-width:1.5px}
+.t-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.t-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.t-time{font-size:12px;color:var(--color-text-tertiary)}
+.t-time-strike{text-decoration:line-through;color:var(--color-text-tertiary);font-size:12px;margin-right:4px}
+.t-time-new{font-size:12px;color:#E24B4A;font-weight:500}
+.t-body{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.t-body-done{color:var(--color-text-tertiary)}
+.t-action{margin-top:10px}
+.t-btn{background:#003087;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;width:100%;text-align:center}
+.t-btn-outline{background:#fff;color:#003087;border:1.5px solid #003087;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;width:100%;text-align:center;margin-top:6px}
+.t-btn-green{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;width:100%}
+.checkin-done-row{display:flex;align-items:center;gap:6px;margin-top:8px}
+.check-badge{background:#E1F5EE;border-radius:6px;padding:3px 8px;font-size:11px;color:#0F6E56;font-weight:500}
+.detail-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.detail-chip{background:#f2f3f6;border-radius:8px;padding:6px 10px}
+.chip-label{font-size:10px;color:var(--color-text-tertiary)}
+.chip-val{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-top:1px}
+.lounge-row{display:flex;gap:8px;margin-top:8px}
+.lounge-card{flex:1;background:#f2f3f6;border-radius:8px;padding:8px 10px}
+.lounge-name{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.lounge-sub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.belt-big{font-size:40px;font-weight:500;color:#003087;text-align:center;padding:4px 0}
+.belt-sub{font-size:12px;color:var(--color-text-secondary);text-align:center}
+.cab-row{display:flex;gap:8px;margin-top:10px}
+.cab-btn{flex:1;background:#fff;border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:8px 6px;text-align:center;cursor:pointer}
+.cab-logo{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.cab-eta{font-size:11px;color:var(--color-text-secondary)}
+.pending-text{font-size:13px;color:var(--color-text-tertiary);font-style:italic}
+.progress-bar-wrap{background:#E8E9EC;border-radius:4px;height:4px;margin:8px 0 4px;overflow:hidden}
+.progress-bar-fill{height:4px;background:#003087;border-radius:4px;transition:width 0.3s}
+.sim-controls{background:var(--color-background-secondary);border-radius:0 0 38px 38px;padding:14px 16px}
+.sim-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;font-weight:500}
+.sim-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sim-btn{flex:1;min-width:80px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:7px 8px;font-size:12px;color:var(--color-text-primary);cursor:pointer;text-align:center;font-weight:500}
+.sim-btn:active{opacity:0.7}
+.sim-btn.active-state{border-color:#003087;color:#003087;background:#E6F1FB}
+.bottom-nav{background:#fff;border-top:0.5px solid var(--color-border-tertiary);display:flex;padding:8px 0 4px}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0}
+.nav-icon{width:22px;height:22px;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nav-active .nav-icon{stroke:#003087}
+.nav-inactive .nav-icon{stroke:#888}
+.nav-lbl{font-size:10px;font-weight:500}
+.nav-active .nav-lbl{color:#003087}
+.nav-inactive .nav-lbl{color:#888}
+.nav-dot{width:5px;height:5px;background:#003087;border-radius:50%;margin:0 auto}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(0,48,135,0.4)}70%{box-shadow:0 0 0 8px rgba(0,48,135,0)}100%{box-shadow:0 0 0 0 rgba(0,48,135,0)}}
+.fade-in{animation:fadeIn 0.35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<div class="phone-wrap">
+<div class="phone">
+
+  <div class="status-bar">
+    <span class="status-time" id="clock">9:41 AM</span>
+    <div class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect x="0" y="3" width="3" height="8" rx="0.5" fill="rgba(255,255,255,0.4)"/><rect x="4.5" y="2" width="3" height="9" rx="0.5" fill="rgba(255,255,255,0.6)"/><rect x="9" y="0.5" width="3" height="10.5" rx="0.5" fill="#fff"/><rect x="13.5" y="0.5" width="2" height="10.5" rx="0.5" fill="#fff" opacity="0.3"/></svg>
+      <span>5G</span>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="rgba(255,255,255,0.5)"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4a2 2 0 000-4z" fill="rgba(255,255,255,0.5)"/></svg>
+    </div>
+  </div>
+
+  <div class="top-nav">
+    <button class="back-btn">
+      <svg class="back-icon" viewBox="0 0 16 16"><path d="M10 12L6 8l4-4"/></svg>
+    </button>
+    <div>
+      <div class="nav-title">Your flight today</div>
+      <div class="nav-sub" id="header-sub">IndiGo 6E-441 · Mon, 7 Apr</div>
+    </div>
+    <div style="width:32px"></div>
+  </div>
+
+  <div class="flight-hero">
+    <div class="flight-strip">
+      <div class="route-row">
+        <div class="city-block">
+          <div class="city-code">DEL</div>
+          <div class="city-name">New Delhi</div>
+        </div>
+        <div class="flight-path">
+          <div class="path-line">
+            <div class="line-seg"></div>
+            <svg class="plane-icon" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 18-7z" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <div class="line-seg"></div>
+          </div>
+          <div class="dur-text">2h 10m · non-stop</div>
+        </div>
+        <div class="city-block right-align">
+          <div class="city-code">BOM</div>
+          <div class="city-name">Mumbai</div>
+        </div>
+      </div>
+      <div class="flight-meta">
+        <span class="flight-tag">6E-441 · Seat 14C</span>
+        <span class="status-pill" id="hero-status" style="background:#1D9E75;color:#fff">On time</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-body" id="main-body">
+
+    <div id="alert-zone"></div>
+
+    <div class="section-head">Journey timeline</div>
+
+    <div class="timeline-wrap" id="timeline"></div>
+
+  </div>
+
+  <div class="sim-controls">
+    <div class="sim-label">Simulate flight events</div>
+    <div class="sim-btns">
+      <button class="sim-btn active-state" id="btn0" onclick="setStage(0)">Morning</button>
+      <button class="sim-btn" id="btn1" onclick="setStage(1)">Check-in</button>
+      <button class="sim-btn" id="btn2" onclick="setStage(2)">Delay!</button>
+      <button class="sim-btn" id="btn3" onclick="setStage(3)">Boarding</button>
+      <button class="sim-btn" id="btn4" onclick="setStage(4)">Landed</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item nav-inactive">
+      <svg class="nav-icon" viewBox="0 0 24 24" stroke="inherit"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="nav-lbl">Home</span>
+    </div>
+    <div class="nav-item nav-active">
+      <svg class="nav-icon" viewBox="0 0 24 24" stroke="#003087"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 18-7z"/></svg>
+      <div class="nav-dot"></div>
+      <span class="nav-lbl">Travel</span>
+    </div>
+    <div class="nav-item nav-inactive">
+      <svg class="nav-icon" viewBox="0 0 24 24" stroke="inherit"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span class="nav-lbl">Scan & Pay</span>
+    </div>
+    <div class="nav-item nav-inactive">
+      <svg class="nav-icon" viewBox="0 0 24 24" stroke="inherit"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      <span class="nav-lbl">Money</span>
+    </div>
+    <div class="nav-item nav-inactive">
+      <svg class="nav-icon" viewBox="0 0 24 24" stroke="inherit"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="nav-lbl">Profile</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const STAGES = [
+  {
+    id: 0,
+    label: "Morning",
+    heroStatus: {txt:"On time", bg:"#1D9E75", color:"#fff"},
+    alert: null,
+    steps: [
+      {
+        status:"active", icon:"check-in", title:"Check in online",
+        time:"Opens 6:00 AM", timeNew:null,
+        body:"Check-in is open for your 9:55 AM flight. Checking in now gets you a better seat.",
+        action:{type:"btn-primary", label:"Check in now — takes 2 min"},
+        details:null
+      },
+      {status:"pending", icon:"leave", title:"Leave for airport", time:"By 7:30 AM", timeNew:null, body:"Based on your location in South Delhi, leave by 7:30 AM to reach T2 with time to spare.", action:null, details:null},
+      {status:"pending", icon:"gate", title:"Gate opens", time:"9:10 AM", timeNew:null, body:"Gate will be assigned 60–90 min before departure.", action:null, details:null},
+      {status:"pending", icon:"boarding", title:"Boarding", time:"9:25 AM", timeNew:null, body:"Boarding begins 30 min before departure. Have your boarding pass ready.", action:null, details:null},
+      {status:"pending", icon:"depart", title:"Departure", time:"9:55 AM", timeNew:null, body:"On-time departure from Terminal 2, New Delhi.", action:null, details:null},
+      {status:"pending", icon:"land", title:"Landing", time:"12:05 PM", timeNew:null, body:"Arriving Chhatrapati Shivaji Maharaj International, Terminal 2.", action:null, details:null},
+      {status:"pending", icon:"baggage", title:"Baggage & onward", time:"~12:20 PM", timeNew:null, body:"Baggage belt info will appear here after landing.", action:null, details:null},
+    ]
+  },
+  {
+    id: 1,
+    label: "Checked in",
+    heroStatus: {txt:"On time", bg:"#1D9E75", color:"#fff"},
+    alert: null,
+    steps: [
+      {
+        status:"done", icon:"check-in", title:"Checked in",
+        time:"6:14 AM",
+        body:"You're checked in. Seat 14C confirmed — window, row 14.",
+        action:{type:"checked-in"},
+        details:[{l:"Seat",v:"14C"},{l:"PNR",v:"4KA891"},{l:"Terminal",v:"T2, DEL"},{l:"Bag",v:"20 kg"}]
+      },
+      {
+        status:"active", icon:"leave", title:"Leave for airport",
+        time:"By 7:30 AM",
+        body:"Traffic on NH-8 is light. 42 min drive from your location. Leave by 7:30 AM to reach on time.",
+        action:{type:"btn-outline", label:"Open in Maps"},
+        details:null
+      },
+      {status:"pending", icon:"gate", title:"Gate opens", time:"9:10 AM", timeNew:null, body:"Gate will be assigned 60–90 min before departure.", action:null, details:null},
+      {status:"pending", icon:"boarding", title:"Boarding", time:"9:25 AM", timeNew:null, body:"Boarding begins 30 min before departure.", action:null, details:null},
+      {status:"pending", icon:"depart", title:"Departure", time:"9:55 AM", timeNew:null, body:"On-time departure from Terminal 2.", action:null, details:null},
+      {status:"pending", icon:"land", title:"Landing", time:"12:05 PM", timeNew:null, body:"Arriving Chhatrapati Shivaji Maharaj International, Terminal 2.", action:null, details:null},
+      {status:"pending", icon:"baggage", title:"Baggage & onward", time:"~12:20 PM", timeNew:null, body:"Baggage belt info will appear here after landing.", action:null, details:null},
+    ]
+  },
+  {
+    id: 2,
+    label: "Delay!",
+    heroStatus: {txt:"Delayed 45 min", bg:"#EF9F27", color:"#412402"},
+    alert: {type:"warn", title:"Flight delayed by 45 minutes", desc:"6E-441 now departs at 10:40 AM. New arrival: 12:50 PM. Your boarding pass is still valid."},
+    steps: [
+      {
+        status:"done", icon:"check-in", title:"Checked in",
+        time:"6:14 AM",
+        body:"Checked in. Seat 14C confirmed.",
+        action:{type:"checked-in"},
+        details:[{l:"Seat",v:"14C"},{l:"PNR",v:"4KA891"},{l:"Terminal",v:"T2, DEL"},{l:"Bag",v:"20 kg"}]
+      },
+      {
+        status:"done", icon:"leave", title:"Left for airport",
+        time:"7:22 AM",
+        body:"You left on time. You're at the airport — use the extra time to relax.",
+        action:null,
+        details:null
+      },
+      {
+        status:"active", icon:"gate", title:"Gate assigned",
+        time:"9:10 AM",
+        body:"Gate 23A, Terminal 2. 8-min walk from security. Lounge nearby — your delay qualifies for complimentary access.",
+        action:{type:"lounge"},
+        details:[{l:"Gate",v:"23A"},{l:"Walk",v:"8 min"},{l:"T2 zone",v:"Domestic D"}]
+      },
+      {status:"pending", icon:"boarding", title:"Boarding", time:"10:10 AM", timeNew:null, body:"Boarding begins at 10:10 AM (updated).", action:null, details:null},
+      {status:"pending", icon:"depart", title:"Departure", time:"9:55 AM", timeNew:"10:40 AM", body:"Delayed departure from Terminal 2, New Delhi.", action:null, details:null},
+      {status:"pending", icon:"land", title:"Landing", time:"12:05 PM", timeNew:"12:50 PM", body:"Updated arrival at Chhatrapati Shivaji Maharaj International.", action:null, details:null},
+      {status:"pending", icon:"baggage", title:"Baggage & onward", time:"~1:05 PM", timeNew:null, body:"Baggage belt info will appear after landing.", action:null, details:null},
+    ]
+  },
+  {
+    id: 3,
+    label: "Boarding",
+    heroStatus: {txt:"Boarding now", bg:"#003087", color:"#fff"},
+    alert: {type:"info", title:"Boarding has started — Gate 23A", desc:"All passengers for 6E-441 please proceed to Gate 23A immediately."},
+    steps: [
+      {status:"done", icon:"check-in", title:"Checked in", time:"6:14 AM", body:"Seat 14C confirmed.", action:{type:"checked-in"}, details:null},
+      {status:"done", icon:"leave", title:"Left for airport", time:"7:22 AM", body:"Arrived at T2 with time to spare.", action:null, details:null},
+      {status:"done", icon:"gate", title:"Gate 23A", time:"9:10 AM", body:"Gate was 8-min walk from security.", action:null, details:null},
+      {
+        status:"active", icon:"boarding", title:"Boarding — Gate 23A",
+        time:"10:10 AM",
+        body:"Group 2 now boarding. Show your boarding pass at the gate.",
+        action:{type:"boarding-pass"},
+        details:[{l:"Gate",v:"23A"},{l:"Group",v:"2 of 4"},{l:"Seat",v:"14C (window)"}]
+      },
+      {status:"pending", icon:"depart", title:"Departure", time:"10:40 AM", timeNew:null, body:"Updated departure time: 10:40 AM.", action:null, details:null},
+      {status:"pending", icon:"land", title:"Landing", time:"12:50 PM", timeNew:null, body:"Arriving Mumbai Terminal 2.", action:null, details:null},
+      {status:"pending", icon:"baggage", title:"Baggage & onward", time:"~1:05 PM", timeNew:null, body:"Baggage belt info will appear after landing.", action:null, details:null},
+    ]
+  },
+  {
+    id: 4,
+    label: "Landed",
+    heroStatus: {txt:"Landed", bg:"#1D9E75", color:"#fff"},
+    alert: {type:"info", title:"You've landed in Mumbai!", desc:"Welcome to Chhatrapati Shivaji Maharaj International. Local time 12:52 PM."},
+    steps: [
+      {status:"done", icon:"check-in", title:"Checked in", time:"6:14 AM", body:"Seat 14C confirmed.", action:null, details:null},
+      {status:"done", icon:"leave", title:"Left for airport", time:"7:22 AM", body:"On time.", action:null, details:null},
+      {status:"done", icon:"gate", title:"Gate 23A, DEL", time:"9:10 AM", body:"Boarded on time.", action:null, details:null},
+      {status:"done", icon:"boarding", title:"Boarded", time:"10:10 AM", body:"Departed at 10:40 AM.", action:null, details:null},
+      {status:"done", icon:"depart", title:"Departed DEL", time:"10:40 AM", body:"Flight 6E-441 departed T2 New Delhi.", action:null, details:null},
+      {status:"done", icon:"land", title:"Landed in Mumbai", time:"12:52 PM", body:"Flight landed 2 min ahead of updated schedule.", action:null, details:null},
+      {
+        status:"active", icon:"baggage", title:"Baggage & onward",
+        time:"Now",
+        body:"Head to the baggage claim area.",
+        action:{type:"baggage"},
+        details:null
+      },
+    ]
+  }
+];
+
+let currentStage = 0;
+
+function iconSVG(type, color) {
+  const s = color || "#fff";
+  const icons = {
+    "check-in": `<svg class="dot-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4" stroke="${s}"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="${s}"/></svg>`,
+    "leave":    `<svg class="dot-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="${s}"/><polyline points="12 6 12 12 16 14" stroke="${s}"/></svg>`,
+    "gate":     `<svg class="dot-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="${s}"/><polyline points="9 22 9 12 15 12 15 22" stroke="${s}"/></svg>`,
+    "boarding": `<svg class="dot-icon" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 18-7z" stroke="${s}"/></svg>`,
+    "depart":   `<svg class="dot-icon" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v3" stroke="${s}"/><polyline points="15 17 20 12 15 7" stroke="${s}"/><line x1="20" y1="12" x2="9" y2="12" stroke="${s}"/></svg>`,
+    "land":     `<svg class="dot-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 3 12 5 12" stroke="${s}"/><path d="M22 8l-4 4" stroke="${s}"/></svg>`,
+    "baggage":  `<svg class="dot-icon" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="13" rx="2" stroke="${s}"/><polyline points="8 9 8 5 16 5 16 9" stroke="${s}"/><line x1="12" y1="13" x2="12" y2="17" stroke="${s}"/><line x1="10" y1="15" x2="14" y2="15" stroke="${s}"/></svg>`,
+  };
+  return icons[type] || icons["check-in"];
+}
+
+function renderAlert(alert) {
+  if (!alert) return '';
+  const types = {
+    warn:  {cls:'alert-warn',  titleCls:'alert-title-warn',  icon:`<svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`},
+    danger:{cls:'alert-danger', titleCls:'alert-title-danger',icon:`<svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="#A32D2D" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`},
+    info:  {cls:'alert-info',   titleCls:'alert-title-info',  icon:`<svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`},
+  };
+  const t = types[alert.type];
+  return `<div class="alert-banner ${t.cls} fade-in">${t.icon}<div class="alert-text"><div class="alert-title ${t.titleCls}">${alert.title}</div><div class="alert-desc">${alert.desc}</div></div></div>`;
+}
+
+function renderAction(action, stepId) {
+  if (!action) return '';
+  if (action.type === 'btn-primary') return `<div class="t-action"><div class="t-btn" onclick="doCheckin()">${action.label}</div></div>`;
+  if (action.type === 'btn-outline') return `<div class="t-action"><div class="t-btn-outline">${action.label}</div></div>`;
+  if (action.type === 'checked-in') return `<div class="checkin-done-row"><span class="check-badge">Checked in</span><span style="font-size:12px;color:#0F6E56;margin-left:4px">Seat 14C confirmed</span></div>`;
+  if (action.type === 'boarding-pass') return `<div class="t-action"><div class="t-btn">Open boarding pass</div></div>`;
+  if (action.type === 'lounge') return `<div class="lounge-row"><div class="lounge-card"><div class="lounge-name">Plaza Premium Lounge</div><div class="lounge-sub">Gate 22 · 3-min walk · Free with delay</div></div></div><div class="t-action" style="margin-top:8px"><div class="t-btn-outline">Show lounge QR</div></div>`;
+  if (action.type === 'baggage') return `<div class="belt-big">Belt 4</div><div class="belt-sub">Baggage claim, Level 1 · Estimated 10 min</div><div class="cab-row"><div class="cab-btn"><div class="cab-logo">Ola</div><div class="cab-eta">2 min away</div></div><div class="cab-btn"><div class="cab-logo">Uber</div><div class="cab-eta">4 min away</div></div><div class="cab-btn"><div class="cab-logo">Rapido</div><div class="cab-eta">1 min away</div></div></div>`;
+  return '';
+}
+
+function renderDetails(details) {
+  if (!details || !details.length) return '';
+  return `<div class="detail-row">${details.map(d=>`<div class="detail-chip"><div class="chip-label">${d.l}</div><div class="chip-val">${d.v}</div></div>`).join('')}</div>`;
+}
+
+function renderTimeline(stage) {
+  const steps = stage.steps;
+  let html = '';
+  steps.forEach((step, i) => {
+    const isLast = i === steps.length - 1;
+    const isDone = step.status === 'done';
+    const isActive = step.status === 'active';
+    const isPending = step.status === 'pending';
+    const isWarn = step.status === 'warn';
+
+    const dotCls = isDone ? 'dot-done' : isActive ? 'dot-active' : isWarn ? 'dot-warn' : 'dot-pending';
+    const iconColor = isDone ? '#fff' : isActive ? '#fff' : isPending ? '#aaa' : '#fff';
+    const lineCls = isDone ? 't-line-done' : isActive ? 't-line-active' : '';
+    const cardCls = isActive ? 't-card-active' : isWarn ? 't-card-warn' : '';
+    const bodyClass = isDone ? 't-body t-body-done' : 't-body';
+
+    const timeHtml = step.timeNew
+      ? `<span class="t-time-strike">${step.time}</span><span class="t-time-new">${step.timeNew}</span>`
+      : `<span class="t-time">${step.time}</span>`;
+
+    html += `<div class="t-item fade-in">
+      <div class="t-left">
+        <div class="t-dot-outer ${dotCls}">${iconSVG(step.icon, iconColor)}</div>
+        ${!isLast ? `<div class="t-line ${lineCls}"></div>` : ''}
+      </div>
+      <div class="t-content">
+        <div class="t-card ${cardCls}">
+          <div class="t-header">
+            <span class="t-title">${step.title}</span>
+            <span>${timeHtml}</span>
+          </div>
+          <div class="${bodyClass}">${step.body}</div>
+          ${renderDetails(step.details)}
+          ${renderAction(step.action, i)}
+        </div>
+      </div>
+    </div>`;
+  });
+  return html;
+}
+
+function setStage(n) {
+  currentStage = n;
+  const stage = STAGES[n];
+
+  document.querySelectorAll('.sim-btn').forEach((b,i) => {
+    b.classList.toggle('active-state', i === n);
+  });
+
+  const hs = stage.heroStatus;
+  const pill = document.getElementById('hero-status');
+  pill.textContent = hs.txt;
+  pill.style.background = hs.bg;
+  pill.style.color = hs.color;
+
+  document.getElementById('alert-zone').innerHTML = renderAlert(stage.alert);
+  document.getElementById('timeline').innerHTML = renderTimeline(stage);
+
+  const subs = ['6E-441 · Mon, 7 Apr · Morning', '6E-441 · Mon, 7 Apr · Checked in', '6E-441 · Delayed 45 min', '6E-441 · Boarding now', '6E-441 · Landed Mumbai'];
+  document.getElementById('header-sub').textContent = subs[n];
+}
+
+function doCheckin() {
+  setStage(1);
+}
+
+setStage(0);
+
+let h = 9, m = 41;
+setInterval(() => {
+  m++;
+  if (m >= 60) { m = 0; h = (h + 1) % 24; }
+  const ampm = h < 12 ? 'AM' : 'PM';
+  const hh = h % 12 || 12;
+  document.getElementById('clock').textContent = `${hh}:${String(m).padStart(2,'0')} ${ampm}`;
+}, 15000);
+</script>
